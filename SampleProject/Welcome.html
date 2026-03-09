@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Education Portal</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#eee;
+text-align:center;
+}
+
+h1{
+margin-top:80px;
+}
+
+.container{
+display:flex;
+justify-content:center;
+gap:40px;
+margin-top:60px;
+}
+
+.box{
+width:220px;
+height:120px;
+background:white;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:22px;
+font-weight:bold;
+border-radius:12px;
+box-shadow:0px 5px 15px gray;
+cursor:pointer;
+}
+
+.box:hover{
+background:#f2f2f2;
+}
+
+#loginBox{
+display:none;
+margin-top:40px;
+background:white;
+width:300px;
+padding:20px;
+margin-left:auto;
+margin-right:auto;
+box-shadow:0px 5px 15px gray;
+border-radius:10px;
+}
+
+input{
+padding:8px;
+margin:8px;
+width:200px;
+}
+
+button{
+padding:8px 15px;
+}
+
+</style>
+
+<script>
+let selectedType = "";
+
+function showLogin(type){
+    selectedType = type;
+    document.getElementById("loginBox").style.display = "block";
+}
+
+function checkLogin(){
+    var user = document.getElementById("username").value;
+    var pass = document.getElementById("password").value;
+
+    if(user === "aaa" && pass === "111"){
+        if(selectedType === "school") window.location.href = "school.html";
+        else if(selectedType === "college") window.location.href = "college.html";
+        else if(selectedType === "coaching") window.location.href = "coachingcenter.html";
+    }
+}
+</script>
+</head>
+
+<body>
+
+<h1>Welcome to Education Portal</h1>
+
+<div class="container">
+
+<div class="box" onclick="showLogin('school')">School</div>
+
+<div class="box" onclick="showLogin('college')">College</div>
+
+<div class="box" onclick="showLogin('coaching')">Coaching Center</div>
+
+</div>
+
+<div id="loginBox">
+
+<h3>Login</h3>
+
+<input type="text" id="username" placeholder="Username"><br>
+
+<input type="password" id="password" placeholder="Password"><br>
+
+<button onclick="checkLogin()">Login</button>
+
+</div>
+
+</body>
+</html>
